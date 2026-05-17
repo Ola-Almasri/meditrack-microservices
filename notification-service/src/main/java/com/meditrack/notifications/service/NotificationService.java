@@ -1,0 +1,3 @@
+package com.meditrack.notifications.service;
+import com.meditrack.notifications.dto.NotificationRequest; import com.meditrack.notifications.model.NotificationResponse; import org.springframework.stereotype.Service; import java.time.LocalDateTime;
+@Service public class NotificationService { public NotificationResponse send(NotificationRequest request){ System.out.println("Notification sent to " + request.getRecipient() + ": " + request.getMessage()); return NotificationResponse.builder().status("SENT").recipient(request.getRecipient()).subject(request.getSubject()).sentAt(LocalDateTime.now()).build(); } }

@@ -1,0 +1,3 @@
+package com.meditrack.records.model;
+import jakarta.persistence.*; import jakarta.validation.constraints.*; import lombok.*; import java.time.LocalDateTime;
+@Entity @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder public class MedicalRecord { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @NotNull private Long patientId; @NotNull private Long doctorId; private Long appointmentId; @NotBlank private String diagnosis; private String prescription; private String notes; private LocalDateTime createdAt; @PrePersist void onCreate(){createdAt=LocalDateTime.now();} }

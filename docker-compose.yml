@@ -1,0 +1,5 @@
+services:
+  appointment-service:
+    build: ./appointment-service
+    ports:
+      - "8083:8083"

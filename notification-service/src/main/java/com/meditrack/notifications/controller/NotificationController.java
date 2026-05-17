@@ -1,0 +1,3 @@
+package com.meditrack.notifications.controller;
+import com.meditrack.notifications.dto.NotificationRequest; import com.meditrack.notifications.model.NotificationResponse; import com.meditrack.notifications.service.NotificationService; import jakarta.validation.Valid; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/notifications") @CrossOrigin("*") public class NotificationController { private final NotificationService service; public NotificationController(NotificationService service){this.service=service;} @PostMapping("/send") public NotificationResponse send(@Valid @RequestBody NotificationRequest request){return service.send(request);} @GetMapping("/health") public String health(){return "Notification service is running";} }
